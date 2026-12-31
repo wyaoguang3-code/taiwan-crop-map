@@ -5329,7 +5329,14 @@ const TRADE_COA_MAP = {
   "\u8702\u871C": "207xxxx",
   "\u6843\u6620\u7D05\u8336": "109xxxx",
   // 茶類出口比照茶葉 aggregate
-  "\u6771\u65B9\u7F8E\u4EBA\u8336": "109xxxx"
+  "\u6771\u65B9\u7F8E\u4EBA\u8336": "109xxxx",
+  // 番茄 2026-12-31 改為每週自動更新（原本寫死在 tomato_export、停在 2026-03）。
+  // 103##13＝番茄總類，與舊資料逐格一致；1030113 只含生鮮冷藏，口徑不同。
+  "\u756A\u8304": "103xx13",
+  "\u8543\u8304": "103xx13",
+  "\u725B\u756A\u8304": "103xx13",
+  "\u725B\u8543\u8304": "103xx13",
+  "\u756A\u8304-\u725B\u756A\u8304": "103xx13"
   // 宜蘭 青蔥-粉蔥 intentionally omitted — MOA's 103##03 conflates 洋蔥+蔥;
   // showing 洋蔥 numbers under a 青蔥 label would be misleading, so the trade
   // card renders a placeholder for 宜蘭 instead.

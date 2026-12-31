@@ -2152,6 +2152,13 @@ const TRADE_COA_MAP = {
   '蜂蜜':         '207xxxx',
   '桃映紅茶':     '109xxxx',   // 茶類出口比照茶葉 aggregate
   '東方美人茶':   '109xxxx',
+  // 番茄 2026-12-31 改為每週自動更新（原本寫死在 tomato_export、停在 2026-03）。
+  // 103##13＝番茄總類，與舊資料逐格一致；1030113 只含生鮮冷藏，口徑不同。
+  '番茄':         '103xx13',
+  '蕃茄':         '103xx13',
+  '牛番茄':       '103xx13',
+  '牛蕃茄':       '103xx13',
+  '番茄-牛番茄':  '103xx13',
   // 宜蘭 青蔥-粉蔥 intentionally omitted — MOA's 103##03 conflates 洋蔥+蔥;
   // showing 洋蔥 numbers under a 青蔥 label would be misleading, so the trade
   // card renders a placeholder for 宜蘭 instead.
@@ -2249,9 +2256,8 @@ const useDisasterYearly = () => {
   return data;
 };
 
-// Note: nongzhidao's code_FJ3_export.json is currently empty (no tomato rows).
-// We keep using the bundled tomato_export (parsed from agrstat ODS, richer schema)
-// until nongzhidao starts populating that endpoint.
+// Note: 番茄 export now comes from nongzhidao's trade_103xx13.json (weekly refresh);
+// the bundled tomato_export stays as an offline fallback only.
 
 /* ── CARD 1: 價格面板 (AMIS) ────────────────────────────────────────────── */
 const PricePanelCard = ({cropName}) => {
@@ -2741,7 +2747,7 @@ const DisasterChartCard = () => {
 /* ── EXPORT TREND CHART (interactive, real data from agrstat.moa.gov.tw) ───
  * Replaces the static "外銷趨勢圖" cell in the dashboard image with a
  * Chart.js bar+line chart. Data lives in window.DATASETS.tomato_export
- * (parsed from the ODS export of 蕃茄,生鮮冷藏 1989-01 to 2026-03).
+ * (番茄總類 103##13 snapshot, 1989-01 to 2026-11) — only the offline fallback.
  */
 const COUNTRY_OPTIONS = ['全球','APEC','CPTPP(12)','CPTPP','東協六國','歐盟','新南向國家','TPP','區域全面經濟夥伴關係協定'];
 
@@ -2751,7 +2757,7 @@ const ExportTrendChart = ({cropName} = {}) => {
   // Two data paths:
   //   1. cropName has a TRADE_COA_MAP entry (e.g. 西瓜) → fetch trade_<slug>.json
   //      from nongzhidao GH Pages, shape { code, name, data: {country: {yearly, monthly}} }.
-  //   2. cropName IS 番茄 (any form) → fall back to legacy window.DATASETS.tomato_export.
+  //   2. 番茄 while (1) is loading or failed → bundled window.DATASETS.tomato_export.
   //   3. otherwise → no data; show placeholder so we don't mislabel 番茄 numbers
   //      as a different county's crop.
   const tradeJson = useCropTrade(cropName);
